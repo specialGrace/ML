@@ -45,7 +45,7 @@ def classify(X, w1, w2):
 # Initializing random weights for each node
 def initialize_weights(n_input_variables, n_hidden_nodes, n_classes):
     w1_rows = n_input_variables + 1
-    # np.random.seed(42)
+    np.random.seed(42)
     w1 = np.random.randn(w1_rows, n_hidden_nodes) * np.sqrt(1 / w1_rows)
 
     w2_rows = n_hidden_nodes + 1

@@ -1,7 +1,32 @@
-#%matplotlib inline
+# Print the decision boundary of a neural network.
 
+import numpy as np
+import neural_network as nn
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
+
+np.random.seed(123)  # Make this code deterministic
+
+def one_hot_encode(Y):
+    n_labels = Y.shape[0]
+    result = np.zeros((n_labels, 2))
+    for i in range(n_labels):
+        result[i][Y[i]] = 1
+    return result
+
+
+# Uncomment one of the next three lines to decide which dataset to load
+# x1, x2, y = np.loadtxt('../programming-machine-learning/12_classifiers/linearly_separable.txt', skiprows=1, unpack=True)
+x1, x2, y = np.loadtxt('../programming-machine-learning/12_classifiers/non_linearly_separable.txt', skiprows=1, unpack=True)
+# x1, x2, y = np.loadtxt('../programming-machine-learning/12_classifiers/circles.txt', skiprows=1, unpack=True)
+
+X_train = X_test = np.column_stack((x1, x2))
+Y_train_unencoded = Y_test = y.astype(int).reshape(-1, 1)
+Y_train = one_hot_encode(Y_train_unencoded)
+w1, w2 = nn.train(X_train, Y_train,
+                  X_test, Y_test,
+                  n_hidden_nodes=10, iterations=1000, lr=0.3)
+
 
 # Generate a mesh over one-dimensional data
 # (The mesh() and plot_boundary() functionality were inspired by the
@@ -23,7 +48,7 @@ def plot_boundary(points, w1, w2):
     grid_x, grid_y = np.meshgrid(x_mesh, y_mesh)
     grid = np.c_[grid_x.ravel(), grid_y.ravel()]
     # Classify points in the grid
-    classifications = classify(grid, w1, w2).reshape(grid_x.shape)
+    classifications = nn.classify(grid, w1, w2).reshape(grid_x.shape)
     # Trace the decision boundary
     BLUE_AND_GREEN = ListedColormap(['#BBBBFF', '#BBFFBB'])
     plt.contourf(grid_x, grid_y, classifications, cmap=BLUE_AND_GREEN)
