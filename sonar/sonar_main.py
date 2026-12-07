@@ -47,7 +47,7 @@ def train(X_train, Y_train, X_test, Y_test, iterations, lr):
     return w
 
 # train the classifer gor 100000 iterations
-import sonar as data
+import sonar.sonar as data
 w = train(data.X_train, data.Y_train,
           data.X_test, data.Y_test,
           iterations=100000, lr=0.01)

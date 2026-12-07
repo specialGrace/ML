@@ -46,6 +46,6 @@ def test(X, Y, w):
           (correct_results, total_examples, success_percent))
 
 # Test it
-import mnist as data
+import mnist.mnist as data
 w = train(data.X_train, data.Y_train, iterations=100, lr=1e-5)
 test(data.X_test, data.Y_test, w)
